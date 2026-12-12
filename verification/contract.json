@@ -1,0 +1,8 @@
+{
+  "scope": "环形日志队列，最多 64 项，队首在写完前计入字节预算。单消费者，满时统计拒绝次数。",
+  "domain": "0 到 15 字节的二次写入与已有占用、预算组合，检查失败不改变队首。",
+  "mutant": [
+    "    if q.closed || q.n == 64 || text.len > 255 || text.len > q.limit - q.used { q.dropped += 1; return false; }",
+    "    if q.closed || q.n == 64 || text.len > 255 || text.len >= q.limit - q.used { q.dropped += 1; return false; }"
+  ]
+}
